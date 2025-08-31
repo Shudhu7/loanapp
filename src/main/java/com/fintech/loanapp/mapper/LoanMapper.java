@@ -2,16 +2,42 @@ package com.fintech.loanapp.mapper;
 
 import com.fintech.loanapp.dto.response.LoanDto;
 import com.fintech.loanapp.entity.Loan;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.ReportingPolicy;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE, uses = {UserMapper.class, AiReportMapper.class})
-public interface LoanMapper {
+@Component
+public class LoanMapper {
     
-    @Mapping(source = "type", target = "type", expression = "java(loan.getType().name())")
-    @Mapping(source = "status", target = "status", expression = "java(loan.getStatus().name())")
-    @Mapping(source = "user", target = "user")
-    @Mapping(source = "aiReport", target = "aiReport")
-    LoanDto toDto(Loan loan);
+    @Autowired
+    private UserMapper userMapper;
+    
+    @Autowired
+    private AiReportMapper aiReportMapper;
+    
+    public LoanDto toDto(Loan loan) {
+        if (loan == null) {
+            return null;
+        }
+        
+        return LoanDto.builder()
+                .id(loan.getId())
+                .type(loan.getType() != null ? loan.getType().name() : null)
+                .amount(loan.getAmount())
+                .durationMonths(loan.getDurationMonths())
+                .interestRate(loan.getInterestRate())
+                .monthlyEmi(loan.getMonthlyEmi())
+                .totalAmount(loan.getTotalAmount())
+                .status(loan.getStatus() != null ? loan.getStatus().name() : null)
+                .purpose(loan.getPurpose())
+                .employmentDetails(loan.getEmploymentDetails())
+                .monthlyIncome(loan.getMonthlyIncome())
+                .approvedBy(loan.getApprovedBy())
+                .rejectionReason(loan.getRejectionReason())
+                .createdAt(loan.getCreatedAt())
+                .approvedAt(loan.getApprovedAt())
+                .disbursedAt(loan.getDisbursedAt())
+                .user(userMapper.toDto(loan.getUser()))
+                .aiReport(loan.getAiReport() != null ? aiReportMapper.toDto(loan.getAiReport()) : null)
+                .build();
+    }
 }

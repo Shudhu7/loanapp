@@ -1,4 +1,4 @@
-=package com.fintech.loanapp.controller;
+package com.fintech.loanapp.controller;
 
 import com.fintech.loanapp.dto.response.ApiResponse;
 import com.fintech.loanapp.dto.response.DashboardDto;

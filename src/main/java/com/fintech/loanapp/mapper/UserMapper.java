@@ -2,14 +2,27 @@ package com.fintech.loanapp.mapper;
 
 import com.fintech.loanapp.dto.response.UserDto;
 import com.fintech.loanapp.entity.User;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.ReportingPolicy;
+import org.springframework.stereotype.Component;
 
-@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
-public interface UserMapper {
+@Component
+public class UserMapper {
     
-    @Mapping(source = "role", target = "role", expression = "java(user.getRole().name())")
-    @Mapping(source = "status", target = "status", expression = "java(user.getStatus().name())")
-    UserDto toDto(User user);
+    public UserDto toDto(User user) {
+        if (user == null) {
+            return null;
+        }
+        
+        return UserDto.builder()
+                .id(user.getId())
+                .fullName(user.getFullName())
+                .email(user.getEmail())
+                .phone(user.getPhone())
+                .address(user.getAddress())
+                .role(user.getRole() != null ? user.getRole().name() : null)
+                .status(user.getStatus() != null ? user.getStatus().name() : null)
+                .kycUrl(user.getKycUrl())
+                .createdAt(user.getCreatedAt())
+                .updatedAt(user.getUpdatedAt())
+                .build();
+    }
 }

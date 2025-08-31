@@ -2,13 +2,24 @@ package com.fintech.loanapp.mapper;
 
 import com.fintech.loanapp.dto.response.AiReportDto;
 import com.fintech.loanapp.entity.AiReport;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.ReportingPolicy;
+import org.springframework.stereotype.Component;
 
-@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
-public interface AiReportMapper {
+@Component
+public class AiReportMapper {
     
-    @Mapping(source = "riskLevel", target = "riskLevel", expression = "java(aiReport.getRiskLevel().name())")
-    AiReportDto toDto(AiReport aiReport);
+    public AiReportDto toDto(AiReport aiReport) {
+        if (aiReport == null) {
+            return null;
+        }
+        
+        return AiReportDto.builder()
+                .id(aiReport.getId())
+                .score(aiReport.getScore())
+                .riskLevel(aiReport.getRiskLevel() != null ? aiReport.getRiskLevel().name() : null)
+                .recommendation(aiReport.getRecommendation())
+                .factors(aiReport.getFactors())
+                .modelVersion(aiReport.getModelVersion())
+                .generatedAt(aiReport.getGeneratedAt())
+                .build();
+    }
 }
